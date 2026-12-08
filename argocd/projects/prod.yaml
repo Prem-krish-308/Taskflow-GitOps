@@ -1,0 +1,14 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: taskflow
+  namespace: argocd
+spec:
+  sourceRepos:
+  - git@github.com:Prem-krish-308/Taskflow-GitOps.git
+  destinations:
+  - server: https://kubernetes.default.svc
+    namespace: taskflow-prod
+  clusterResourceWhitelist:
+  - group: ''
+    kind: Namespace

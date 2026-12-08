@@ -1,15 +1,15 @@
 replicaCount: 1
-
 image:
-  repository: premkrish308/taskflow-frontend
-  tag: ""
+  repository: ''
+  tag: ''
+  digest: ''
   pullPolicy: IfNotPresent
+imagePullSecrets:
+- name: taskflow-registry
 serviceAccount:
   name: taskflow-sa
 service:
-  type: ClusterIP
   port: 3000
-
 resources:
   requests:
     cpu: 100m
@@ -17,11 +17,11 @@ resources:
   limits:
     cpu: 500m
     memory: 256Mi
+monitoring:
+  enabled: false
 ingress:
   enabled: false
-  className: alb
+  host: ''
+  groupName: ''
   scheme: internet-facing
-  targetType: ip
-  healthCheckPath: /health
-  host: mytask.com
-  groupName: taskflow-shared
+  certificateArn: ''

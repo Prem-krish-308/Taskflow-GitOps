@@ -1,0 +1,24 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: taskflow-alerts
+  namespace: monitoring
+spec:
+  groups:
+  - name: taskflow
+    rules:
+    - alert: TaskFlowHighErrors
+      expr: sum by(namespace,service)(rate(taskflow_http_requests_total{status=~"5.."}[5m]))
+        > 0.1
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: TaskFlow elevated HTTP errors
+    - alert: TaskFlowUnavailableReplicas
+      expr: kube_deployment_spec_replicas{namespace=~"taskflow-.*"} > kube_deployment_status_replicas_available{namespace=~"taskflow-.*"}
+      for: 5m
+      labels:
+        severity: warning
+      annotations:
+        summary: TaskFlow deployment unavailable

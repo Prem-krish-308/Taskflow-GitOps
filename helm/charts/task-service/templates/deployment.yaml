@@ -2,10 +2,10 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: task-service
-  labels:
-    app: task-service
 spec:
   replicas: {{ .Values.replicaCount }}
+  strategy:
+    type: Recreate
   selector:
     matchLabels:
       app: task-service
@@ -15,23 +15,33 @@ spec:
         app: task-service
     spec:
       serviceAccountName: {{ .Values.serviceAccount.name }}
+      automountServiceAccountToken: false
+      imagePullSecrets:
+        {{- toYaml .Values.imagePullSecrets | nindent 8 }}
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: task-service
-          image: "{{ .Values.image.repository }}:{{ required "Task Service image tag is required" .Values.image.tag }}"
+          image: {{ if .Values.image.digest }}{{ printf "%s@%s" (required "repository required" .Values.image.repository) .Values.image.digest | quote }}{{ else }}{{ printf "%s:%s" (required "repository required" .Values.image.repository) (required "tag required" .Values.image.tag) | quote }}{{ end }}
           imagePullPolicy: {{ .Values.image.pullPolicy }}
           ports:
-            - containerPort: 5001
+            - name: http
+              containerPort: 5001
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: [ALL]
           readinessProbe:
             httpGet:
               path: /health
-              port: 5001
-            initialDelaySeconds: 5
-            periodSeconds: 10
+              port: http
           livenessProbe:
             httpGet:
               path: /health
-              port: 5001
-            initialDelaySeconds: 15
-            periodSeconds: 20
+              port: http
+            initialDelaySeconds: 10
           resources:
             {{- toYaml .Values.resources | nindent 12 }}

@@ -5,14 +5,20 @@ metadata:
   name: frontend-ingress
   annotations:
     alb.ingress.kubernetes.io/scheme: {{ .Values.ingress.scheme | quote }}
-    alb.ingress.kubernetes.io/target-type: {{ .Values.ingress.targetType | quote }}
-    alb.ingress.kubernetes.io/healthcheck-path: {{ .Values.ingress.healthCheckPath | quote }}
-    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /health
     alb.ingress.kubernetes.io/group.name: {{ .Values.ingress.groupName | quote }}
+    {{- if .Values.ingress.certificateArn }}
+    alb.ingress.kubernetes.io/certificate-arn: {{ .Values.ingress.certificateArn | quote }}
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    {{- else }}
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
+    {{- end }}
 spec:
-  ingressClassName: {{ .Values.ingress.className }}
+  ingressClassName: alb
   rules:
-    - host: {{ .Values.ingress.host | quote }}
+    - host: {{ required "host required" .Values.ingress.host | quote }}
       http:
         paths:
           - path: /
@@ -21,5 +27,5 @@ spec:
               service:
                 name: frontend
                 port:
-                  number: {{ .Values.service.port }}
+                  name: http
 {{- end }}

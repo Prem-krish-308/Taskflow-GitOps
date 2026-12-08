@@ -1,15 +1,15 @@
 replicaCount: 1
-
 image:
-  repository: premkrish308/taskflow-analytics
-  tag: ""
+  repository: ''
+  tag: ''
+  digest: ''
   pullPolicy: IfNotPresent
+imagePullSecrets:
+- name: taskflow-registry
 serviceAccount:
   name: taskflow-sa
 service:
-  type: ClusterIP
   port: 5002
-
 resources:
   requests:
     cpu: 100m
@@ -17,3 +17,11 @@ resources:
   limits:
     cpu: 500m
     memory: 256Mi
+monitoring:
+  enabled: false
+ingress:
+  enabled: false
+  host: ''
+  groupName: ''
+  scheme: internet-facing
+  certificateArn: ''

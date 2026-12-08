@@ -4,8 +4,7 @@ metadata:
   name: taskflow-qa-frontend
   namespace: argocd
 spec:
-  project: default
-
+  project: taskflow
   source:
     repoURL: git@github.com:Prem-krish-308/Taskflow-GitOps.git
     targetRevision: main
@@ -13,12 +12,10 @@ spec:
     helm:
       releaseName: frontend
       valueFiles:
-        - ../../environments/qa/frontend-values.yaml
-
+      - ../../environments/qa/frontend-values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: taskflow-qa
-
   syncPolicy:
     syncOptions:
-      - CreateNamespace=true
+    - CreateNamespace=true
