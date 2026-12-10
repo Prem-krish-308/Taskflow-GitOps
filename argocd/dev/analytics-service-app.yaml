@@ -1,27 +1,21 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: taskflow-dev-analytics
+  name: taskflow-dev-analytics-service
   namespace: argocd
 spec:
-  project: default
-
+  project: taskflow
   source:
-    repoURL: https://github.com/Prem-krish-308/Taskflow-GitOps.git
+    repoURL: git@github.com:Prem-krish-308/Taskflow-GitOps.git
     targetRevision: main
     path: helm/charts/analytics-service
     helm:
       releaseName: analytics-service
       valueFiles:
-        - ../../environments/dev/analytics-service-values.yaml
-
+      - ../../environments/dev/analytics-service-values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: taskflow-dev
-
   syncPolicy:
-    automated:
-      prune: true
-      selfHeal: true
     syncOptions:
-      - CreateNamespace=true
+    - CreateNamespace=true

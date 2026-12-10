@@ -1,11 +1,10 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: taskflow-prod-task
+  name: taskflow-prod-task-service
   namespace: argocd
 spec:
-  project: default
-
+  project: taskflow
   source:
     repoURL: git@github.com:Prem-krish-308/Taskflow-GitOps.git
     targetRevision: main
@@ -13,12 +12,10 @@ spec:
     helm:
       releaseName: task-service
       valueFiles:
-        - ../../environments/prod/task-service-values.yaml
-
+      - ../../environments/prod/task-service-values.yaml
   destination:
     server: https://kubernetes.default.svc
     namespace: taskflow-prod
-
   syncPolicy:
     syncOptions:
-      - CreateNamespace=true
+    - CreateNamespace=true

@@ -4,17 +4,14 @@ metadata:
   name: taskflow-prod-common
   namespace: argocd
 spec:
-  project: default
-
+  project: taskflow
   source:
     repoURL: git@github.com:Prem-krish-308/Taskflow-GitOps.git
     targetRevision: main
     path: helm/environments/prod/common
-
   destination:
     server: https://kubernetes.default.svc
     namespace: taskflow-prod
-
   syncPolicy:
     syncOptions:
-      - CreateNamespace=true
+    - CreateNamespace=true
