@@ -1,6 +1,7 @@
 replicaCount: 2
-
 image:
-  tag: "c3938e02fe020d70e277829fe1666e440d3074d4"
+  repository: 739854784190.dkr.ecr.ap-southeast-2.amazonaws.com/taskflow-frontend
+  tag: 284abd3c2f06b705825b94ba254fb9cc196724be
+  digest: sha256:5e7c5ca5d4775771061796ea0f54d3f82fe04c66291eb1b92a822c7592f897ca
 ingress:
   enabled: true
