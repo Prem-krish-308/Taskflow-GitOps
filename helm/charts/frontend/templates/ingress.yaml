@@ -15,6 +15,9 @@ metadata:
     {{- else }}
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80}]'
     {{- end }}
+    {{- with .Values.ingress.inboundCidrs }}
+    alb.ingress.kubernetes.io/inbound-cidrs: {{ . | quote }}
+    {{- end }}
 spec:
   ingressClassName: alb
   rules:
