@@ -4,8 +4,7 @@ image:
   tag: ''
   digest: ''
   pullPolicy: IfNotPresent
-imagePullSecrets:
-- name: taskflow-registry
+imagePullSecrets: []
 serviceAccount:
   name: taskflow-sa
 service:
