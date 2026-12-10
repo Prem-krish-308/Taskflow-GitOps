@@ -1,4 +1,5 @@
 replicaCount: 1
-
 image:
-  tag: "e75ef0302b361942e54307db7850a29243f32d85"
+  repository: 739854784190.dkr.ecr.ap-southeast-2.amazonaws.com/taskflow-task-service
+  tag: 90624bd0ac1f10ea9c246460f5f1de049b638b90
+  digest: sha256:f2400a4e5000d1f45ca64040489a9ae521ae00fd3f2304e2b04df7903e5a2c62
