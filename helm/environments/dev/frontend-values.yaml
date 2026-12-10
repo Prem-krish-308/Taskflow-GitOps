@@ -5,3 +5,7 @@ image:
   digest: sha256:7876bc128eb2cf988e83515589dbabf6b6dd1536941ea715b08c075929fe9043
 ingress:
   enabled: true
+  host: mytask.com
+  groupName: taskflow-shared
+  scheme: internet-facing
+  inboundCidrs: "106.215.169.191/32,52.62.54.0/32"
