@@ -1,10 +1,11 @@
 replicaCount: 1
-
 image:
-  tag: "e75ef0302b361942e54307db7850a29243f32d85"
+  repository: 739854784190.dkr.ecr.ap-southeast-2.amazonaws.com/taskflow-frontend
+  tag: 90624bd0ac1f10ea9c246460f5f1de049b638b90
+  digest: sha256:7876bc128eb2cf988e83515589dbabf6b6dd1536941ea715b08c075929fe9043
 ingress:
   enabled: true
   host: preprod.mytask.com
   groupName: taskflow-shared
   scheme: internet-facing
-  inboundCidrs: "106.215.169.191/32,52.62.54.0/32"
+  inboundCidrs: 106.215.169.191/32,52.62.54.0/32
