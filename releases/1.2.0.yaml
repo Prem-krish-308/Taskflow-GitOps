@@ -1,0 +1,16 @@
+release: 1.2.0
+sourceSHA: 3c484a26f995ce3ca7b729921cf4f56b102604ed
+gitopsRevision: ac363c1b06443e7236b5fa8890ca6f0db1d8cff0
+images:
+  frontend:
+    repository: 739854784190.dkr.ecr.ap-southeast-2.amazonaws.com/taskflow-frontend
+    tag: 90624bd0ac1f10ea9c246460f5f1de049b638b90
+    digest: sha256:7876bc128eb2cf988e83515589dbabf6b6dd1536941ea715b08c075929fe9043
+  task-service:
+    repository: 739854784190.dkr.ecr.ap-southeast-2.amazonaws.com/taskflow-task-service
+    tag: 90624bd0ac1f10ea9c246460f5f1de049b638b90
+    digest: sha256:f2400a4e5000d1f45ca64040489a9ae521ae00fd3f2304e2b04df7903e5a2c62
+  analytics-service:
+    repository: 739854784190.dkr.ecr.ap-southeast-2.amazonaws.com/taskflow-analytics-service
+    tag: 90624bd0ac1f10ea9c246460f5f1de049b638b90
+    digest: sha256:32f77989bc9e7243b6469e2fe9fc92ea729e3e17bbfc462435f06fb4a7d11547
