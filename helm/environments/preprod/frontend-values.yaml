@@ -5,3 +5,6 @@ image:
 ingress:
   enabled: true
   host: preprod.mytask.com
+  groupName: taskflow-shared
+  scheme: internet-facing
+  inboundCidrs: "106.215.169.191/32,52.62.54.0/32"
