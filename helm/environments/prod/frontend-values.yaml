@@ -1,7 +1,10 @@
-replicaCount: 1
+replicaCount: 2
 
 image:
   tag: "e75ef0302b361942e54307db7850a29243f32d85"
 ingress:
   enabled: true
   host: prod.mytask.com
+  groupName: taskflow-prod
+  scheme: internet-facing
+  inboundCidrs: "106.215.169.191/32,52.62.54.0/32"
