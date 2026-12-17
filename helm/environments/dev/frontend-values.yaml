@@ -9,3 +9,5 @@ ingress:
   groupName: taskflow-shared
   scheme: internet-facing
   inboundCidrs: "0.0.0.0/0"
+monitoring:
+  enabled: true
