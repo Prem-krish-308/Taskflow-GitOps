@@ -8,4 +8,4 @@ ingress:
   host: prod.mytask.com
   groupName: taskflow-prod
   scheme: internet-facing
-  inboundCidrs: "223.181.112.133/32,52.62.54.0/32"
+  inboundCidrs: "0.0.0.0/0"

@@ -8,4 +8,4 @@ ingress:
   host: qa.mytask.com
   groupName: taskflow-shared
   scheme: internet-facing
-  inboundCidrs: "223.181.112.133/32,52.62.54.0/32"
+  inboundCidrs: "0.0.0.0/0"
