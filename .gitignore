@@ -1,0 +1,11 @@
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.tgz
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
