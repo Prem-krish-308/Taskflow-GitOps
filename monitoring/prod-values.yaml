@@ -1,4 +1,7 @@
 grafana:
+  grafana.ini:
+    auth:
+      login_cookie_name: grafana_prod_session
   enabled: true
   service:
     type: ClusterIP
